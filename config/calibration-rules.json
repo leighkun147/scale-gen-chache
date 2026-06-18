@@ -1,0 +1,17 @@
+{
+  "Questions requiring simple, direct recall of a basic definition, scientific term, or foundational fact present explicitly in the textbook": 1,
+  "Questions requiring the identification of a standard scientific symbol, formula, or basic diagram label": 2,
+  "Questions requiring straightforward classification or grouping of a single organism, concept, or element based on direct textbook rules": 3,
+  "Questions requiring matching a basic biological, chemical, or physical process with its primary definition or function": 4,
+  "Questions requiring recognition of a simple chronological sequence or linear step-by-step process described directly in the text": 5,
+  "Questions requiring the application of a single formula, concept, or law to determine a straightforward numerical or qualitative result": 6,
+  "Questions requiring basic single-step calculations or simple logical deductions from a single given scenario": 7,
+  "Questions requiring the interpretation of simple graphs, charts, tables, or standard laboratory setups to extract a direct conclusion": 8,
+  "Questions requiring students to distinguish between two closely related or easily confused concepts within a specific context": 9,
+  "Questions requiring prediction of the direct outcome when a single variable is modified in a simple system or reaction": 10,
+  "Questions requiring multi-step mathematical calculations, algebraic manipulation, or multi-stage logical inference to reach the answer": 11,
+  "Questions requiring the simultaneous evaluation and balancing of multiple variables, factors, or constraints in a complex scenario": 12,
+  "Questions requiring the synthesis and connection of different concepts or theorems from different subchapters of the same unit": 13,
+  "Questions requiring cross-unit integration, applying concepts across entirely different chapters or disciplines of the subject": 14,
+  "Questions requiring advanced analytical reasoning, complex multi-step computations, evaluation of hidden assumptions, or interpretation of highly sophisticated novel scenarios": 15
+}

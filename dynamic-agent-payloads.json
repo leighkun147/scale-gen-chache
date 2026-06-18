@@ -1,0 +1,20 @@
+{
+  "action_protocols": {
+    "BRAINSTORM": {
+      "instructions": "1. Analyze the 'target_block'. 2. Identify 3 distinct, testable core concepts within the text. 3. Map each concept to the 'chapters_taxonomy'. 4. Propose 3 distinct question angles (e.g., definitional, scenario-based, calculation) that fit the 'euee_master_rules'. Do NOT write the final options, only the angles.",
+      "expected_output": "A JSON array of 3 proposed question objects containing 'concept', 'taxonomy_mapping', and 'proposed_angle'."
+    },
+    "GENERATE QUESTIONS": {
+      "instructions": "1. Take ONE 'proposed_angle' from the Brainstormer. 2. Write the formal 'question_text'. 3. Generate 4 options (A, B, C, D). 4. Ensure distractors follow the 'calibration_rules' (e.g., 'Near-Miss' distractors, inverted relationships, common calculation errors). 5. Assign the correct answer.",
+      "expected_output": "A raw JSON question object containing 'question_text', 'options', and 'correct_answer'."
+    },
+    "ANSWER WITH EXPLANATION": {
+      "instructions": "1. You are a blind auditor. You will receive the 'question_text' and 'options' from the Generator, BUT NOT THE CORRECT ANSWER. 2. Attempt to solve the question using ONLY the 'target_block' text and standard high school logic. 3. Check for Fatal Flaws: Are there two correct answers? Is there no correct answer? Is the math impossible without a calculator? Is the wording ambiguous?",
+      "expected_output": "A JSON audit report containing 'attempted_solution', 'fatal_flaws_found' (boolean), and 'feedback_for_correction'."
+    },
+    "FINAL POLISH": {
+      "instructions": "1. Review the Generator's draft and the Answerer's audit report. 2. Fix any fatal flaws. 3. Enforce strict LaTeX formatting for all math/science variables. 4. Ensure option lengths are parallel so the longest answer isn't automatically the correct one. 5. Write a detailed 'rationale' explaining why the correct answer is right AND why each distractor is wrong.",
+      "expected_output": "The FINAL, production-ready JSON question payload ready for database insertion."
+    }
+  }
+}

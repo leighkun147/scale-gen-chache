@@ -1,0 +1,450 @@
+{
+  "biology_09": {
+    "Unit 1: Introduction to Biology": [
+      "1.1 Definition of Biology",
+      "1.2 Why do we study Biology?",
+      "1.3. The Scientific Method",
+      "1.4 . Tools of a Biologist",
+      "1.4.1. Laboratory tools of biologist",
+      "1.4.2. Field tools",
+      "1.5. The Light Microscope",
+      "1.5.1. The parts and function of the light microscope",
+      "1.5.2 Handling and using a light microscope",
+      "1.6. General Laboratory Safety Rules"
+    ],
+    "Unit 2: Characteristics and Classification of Organisms": [
+      "2.1 Characteristics of living things",
+      "2.2 Taxonomy of living things",
+      "2.2.1 Principles of classification",
+      "2.2.2. Taxonomic hierarchies in biological classification",
+      "2.3 Relevance of classification",
+      "2.4 Linnaean system of nomenclature",
+      "2.5 Common Ethiopian animals and plants",
+      "2.6 The five-kingdom system of classification",
+      "2.6.1. Kingdom Monera",
+      "2.6.2. Kingdom Protista",
+      "2.6.3. Kingdom Fungi",
+      "2.6.4. Kingdom Plantae",
+      "2.6.5 Kingdom Animalia",
+      "2.7 Renowned Taxonomists in Ethiopia"
+    ],
+    "Unit 3: Cells": [
+      "3.2. Cell theory",
+      "3.3. Cell structure and function",
+      "3.4 Types of cells",
+      "3.5. Animal and plant cells",
+      "3.6 Observing cells under a microscope",
+      "3.7 The cell and its environment",
+      "3.7.1 Passive transport",
+      "3.7.2 Active transport",
+      "3.8. Levels of Biological Organization"
+    ],
+    "Unit 4: Reproduction": [
+      "4.1 Introduction to reproduction",
+      "4.2 Asexual reproduction",
+      "4.3 Types of asexual reproduction",
+      "4.3.1 Fission",
+      "4.3.2 Fragmentation",
+      "4.3.3 Budding",
+      "4.3.4 Vegetative propagation",
+      "4.4 Sexual reproduction in Humans",
+      "4.5 Primary and secondary sexual characteristics",
+      "4.6 Male reproductive structures",
+      "4.7. Female reproductive structures",
+      "4.8 The Menstrual cycle",
+      "4.9 Fertilization and pregnancy",
+      "4.10 Methods of birth control",
+      "4.11 Sexually transmitted infections (STIs): Transmission and prevention"
+    ],
+    "Unit 5: Human Health, Nutrition, and Disease": [
+      "5.1 What is food?",
+      "5.2 Nutrition",
+      "5.3 Nutrients",
+      "5.4 Balanced diets",
+      "5.5 Deficiency diseases",
+      "5.6 Malnutrition",
+      "5.7. Substance abuse",
+      "5.8. Infectious and noninfectious diseases",
+      "5.8.1. Infectious diseases",
+      "5.8.2 Non-infectious diseases",
+      "5.9 Renowned Nutritionists in Ethiopia"
+    ],
+    "Unit 6: Ecology": [
+      "6.1 Ecology",
+      "6.1.1 Definitions of Ecological Terms",
+      "6.1.2. Biotic and abiotic components",
+      "6.1.3. Ecological levels",
+      "6.1.4. Ecosystems",
+      "6.1.5 Biomes",
+      "6.1.6 Ecological succession",
+      "6.2. Ecological relationships"
+    ]
+  },
+  "biology_10": {
+    "Unit One: Sub-fields of Biology": [
+      "1.1. Sub-fields of biology",
+      "1.2. Pure and applied fields of biology",
+      "1.3. Major discoveries in Biology",
+      "1.4. The contributions of biological discoveries to society and the environment",
+      "1.5. Major discoveries by Ethiopian Biologists"
+    ]
+  },
+  "geography_10": {
+    "UNIT ONE: LANDFORMS OF AFRICA": [
+      "1.1 Overview of the World's Major Landforms",
+      "1.2 Location and Related Features of Africa",
+      "1.3 Major Landforms of Africa"
+    ],
+    "UNIT TWO: CLIMATE OF AFRICA": [
+      "2.1 Overview of World Climatic Regions and Types",
+      "2.2 Climate Types and Zones of Africa",
+      "2.3 Benefits of Climate for Life of People of Africa",
+      "2.4 Climate Change and its Challenges to Africa's Development Vision"
+    ],
+    "UNIT THREE: NATURAL RESOURCE BASE OF AFRICA": [
+      "3.1 Overview of Major Natural Resources of the World",
+      "3.2 Major Drainage and Water Resources in Africa",
+      "3.3 Main Types of Soils and Mineral Resources in Africa",
+      "3.4 Major Vegetation and Wildlife of Africa"
+    ],
+    "UNIT FOUR: POPULATION OF AFRICA": [
+      "4.1 Overview of World Population Growth and Size",
+      "4.2 Africa's Major Demographic Trends",
+      "4.3 Population Structure",
+      "4.4 Distribution and Density of Africa's Population",
+      "4.5 Urban and Rural Settlement Patterns in Africa"
+    ],
+    "UNIT FIVE: MAJOR ECONOMIC AND CULTURAL ACTIVITIES OF AFRICA": [
+      "5.1 Overview of Employment Structure in the World",
+      "5.2 Major Economic Activities in Africa",
+      "5.3 Possible Solutions to the Problem of Unemployment",
+      "5.4 Africa's Agenda 2063 and Its Implications",
+      "5.5 Sustainable Development Goals (SDGs)",
+      "5.6 Linguistic and Religious Diversity in Africa"
+    ],
+    "UNIT SIX: HUMAN – NATURAL ENVIRONMENT INTERACTIONS": [
+      "6.1 Overview of Global Population Change",
+      "6.2 Human-environment Relationship",
+      "6.3 Indigenous Knowledge in Conservation of Natural Resources in Africa"
+    ],
+    "UNIT SEVEN: GEOGRAPHIC ISSUES AND PUBLIC CONCERNS IN AFRICA": [
+      "7.1 Unplanned Urbanization",
+      "7.2 Migration – Factors and Impacts on Africa",
+      "7.3 Coastal Pollution in Africa"
+    ],
+    "UNIT EIGHT: GEOSPATIAL INFORMATION AND DATA PROCESSING": [
+      "8.1 Basic Concepts of Geospatial Information",
+      "8.2 Sources and Tools of Geographic Data",
+      "8.3 Geographic Data Representations",
+      "8.4 Advances in Mapmaking and the Birth of Geographic Information System",
+      "8.5 Making and Interpretation of Graphs, Charts and Diagrams"
+    ]
+  },
+  "history_11": {
+    "UNIT ONE: HISTORY, HISTORIOGRAPHY, AND HUMAN EVOLUTION": [
+      "1.1. History and Historiography",
+      "1.2. Origin of Human Beings",
+      "1.3. Emergence of State"
+    ],
+    "UNIT TWO: MAJOR SPOTS OF ANCIENT WORLD CIVILIZATIONS UP TO c.500 A.D": [
+      "2.1. Ancient Civilizations of Africa",
+      "2.2. Civilizations in Asia",
+      "2.3. Civilizations in Europe",
+      "2.4. Civilizations in Latin America",
+      "2.5. The Rise and Spread of Christianity"
+    ],
+    "UNIT THREE: PEOPLES, STATES AND HISTORICAL PROCESSES IN ETHIOPIA AND THE HORN TO THE END OF THE 13TH CENTURY": [
+      "3.1. Languages, Religions and Peoples of Ethiopia and the Horn",
+      "3.2. Pre-Aksumite States and their Geographical Setting",
+      "3.3. The Aksumite Kingdom",
+      "3.4. The Sultanate of Shewa",
+      "3.5. Zagwe Dynasty",
+      "3.6. The Kingdom of Damot",
+      "3.7. The Bete-Israel (Ethiopian Jews)"
+    ],
+    "UNIT FOUR: THE MIDDLE AGES AND EARLY MODERN WORLD, C. 500 AD-1789": [
+      "4.1. The European Middle Ages",
+      "4.2. Main Features of the Middle Ages",
+      "4.3. The Middle Ages in Asia",
+      "4.4. Development of Early Capitalism: 1500-1789",
+      "4.5. The Age of Exploration and Inception of Globalization",
+      "4.6. The Renaissance",
+      "4.7. The Reformation",
+      "4.8. The Scientific Revolution and the Enlightenment"
+    ],
+    "UNIT FIVE: PEOPLES AND STATES OF AFRICA TO 1500": [
+      "5.1. Ancient and Medieval African States",
+      "5.2. North Africa",
+      "5.3. Spread of Islam to North Africa",
+      "5.4. States in West Africa",
+      "5.5. Central and Eastern Africa",
+      "5.6. Southern Africa",
+      "5.7. Relationships and Exchanges among Different Regions of Africa"
+    ],
+    "UNIT SIX: AFRICA AND THE OUTSIDE WORLD: 1500-1880S": [
+      "6.1. Medieval African States",
+      "6.2. Contacts with the Outside World",
+      "6.3. Slavery and Slave Trade in Africa",
+      "6.4. The Legitimate Trade",
+      "6.5. The White Settlement in South Africa",
+      "6.6. European Explorers and Missionaries: 1770-1870"
+    ]
+  },
+  "mathematics_11": {
+    "Unit 1 RELATIONS AND FUNCTIONS": [
+      "1.1 Relations",
+      "1.2 Inverse of Relations and Their Graphs",
+      "1.3 Types of Functions",
+      "1.4 Composition of Functions",
+      "1.5 Inverse Functions and their Graphs",
+      "1.6 Applications of Relations and Functions"
+    ],
+    "Unit 2 RATIONAL EXPRESSIONS AND RATIONAL FUNCTIONS": [
+      "2.1 Rational Expressions",
+      "2.2 Rational Equations and Rational Inequalities",
+      "2.3 Rational Functions and Their Graphs",
+      "2.4 Applications"
+    ],
+    "Unit 3 MATRICES": [
+      "3.1 The Concepts of a Matrix",
+      "3.2 Operations on Matrices",
+      "3.3 Special Types of Matrices",
+      "3.4 Elementary Row Operations of Matrices",
+      "3.5 Systems of Linear Equations with Two or Three Variables",
+      "3.6 Solutions of Systems of Linear Equations",
+      "3.7 Inverse of a Square Matrix",
+      "3.8 Applications"
+    ],
+    "Unit 4 DETERMINANTS AND THEIR PROPERTIES": [
+      "4.1 Determinants of Matrices of Order 2",
+      "4.2 Minors and Cofactors of Elements of Matrices",
+      "4.3 Determinants of Matrices of Order 3",
+      "4.4 Properties of Determinants",
+      "4.5 Inverse of a Square Matrix of Order 2 and 3",
+      "4.6 Solutions of Systems of Linear Equations Using Cramer's Rule"
+    ],
+    "Unit 5 VECTORS": [
+      "5.1 Revision on Vectors and Scalars",
+      "5.2 Representation of vectors",
+      "5.3 Vector Product",
+      "5.4 Application of Scalar and Cross Product",
+      "5.5 Application of Vectors",
+      "5.6 Applications"
+    ],
+    "Unit 6 TRANSFORMATIONS OF THE PLANE": [
+      "6.1 Introduction",
+      "6.2 Translation",
+      "6.3 Reflection",
+      "6.4 Rotation",
+      "6.5 Applications"
+    ],
+    "Unit 7 STATISTICS": [
+      "7.1 Types of Data",
+      "7.2 Introduction to Grouped Data",
+      "7.3 Graphical Representation of Grouped Data",
+      "7.4 Measures of Central Tendency and Their Interpretation",
+      "7.5 Real-life Application of Statistics"
+    ],
+    "Unit 8 PROBABILITY": [
+      "8.1 Introduction",
+      "8.2 Fundamental Principle of Counting",
+      "8.3 Permutations and Combinations",
+      "8.4 Binomial Theorem",
+      "8.5 Random Experiments and Their Outcomes",
+      "8.6 Events",
+      "8.7 Probability of an Event",
+      "8.8 Real-life Application of Probability"
+    ]
+  },
+  "geography_12": {
+    "Unit 1: PLATE TECTONICS": [
+      "1.1 Continental Drift Theory",
+      "1.2 Plate Tectonics Theory",
+      "1.3 Plate Movements and Plate Boundaries",
+      "1.4 Major Geological Processes"
+    ],
+    "Unit 2: CLIMATE CHANGE": [
+      "2.1 Basic Concepts of Climate Change",
+      "2.2 Trends in Global Climate Change",
+      "2.3 Natural and Human Induced Climate Change",
+      "2.4 Consequences of Climate Change",
+      "2.5 Adaptation and Mitigation Strategies to Climate Change",
+      "2.6 International conventions and agreements on climate",
+      "2.7 Pillars of Climate Resilient Green Economy of Ethiopia"
+    ],
+    "Unit 3: MANAGEMENT OF CONFLICT OVER RESOURCES": [
+      "3.1 The Concept of Sustainable Development",
+      "3.2 Resource Use Policies and Related Conflicts",
+      "3.3 Governance of Natural Resources",
+      "3.4 Indigenous Conflict Resolution Practices"
+    ],
+    "Unit 4: POPULATION POLICIES, PROGRAMS AND THE ENVIRONMENT": [
+      "4.1 Theories on Population Growth and Development",
+      "4.2 Population Policies",
+      "4.3 Measures Taken to Curb Growth of Population",
+      "4.4 Relationship Between Population & Socio-economic Development",
+      "4.5 Relationship Between Population and Environmental Health"
+    ],
+    "Unit 5: CHALLENGES OF ECONOMIC DEVELOPMENT": [
+      "5.1 Multiple Faces of Poverty and Implication to Development",
+      "5.2 The Advantages and Disadvantage of Globalization",
+      "5.3 The Growing Imbalance between Regions and Countries",
+      "5.4 Corruption",
+      "5.5 Global Health Crises"
+    ],
+    "Unit 6: SOLUTIONS TO ENVIRONMENTAL AND SUSTAINABILITY PROBLEMS": [
+      "6.1 Environmental Problems",
+      "6.2 Sustainability Challenge",
+      "6.3 Environmental Education",
+      "6.4 Environmental Movements",
+      "6.5 Environmentally Friendly Indigenous Practices"
+    ],
+    "Unit 7: CONTEMPORARY GLOBAL GEOGRAPHIC ISSUES AND PUBLIC CONCERNS": [
+      "7.1 Climate Change",
+      "7.2 Desertification",
+      "7.3 Drought",
+      "7.4 Famine"
+    ],
+    "Unit 8: GEOGRAPHICAL ENQUIRY AND MAP MAKING": [
+      "8.1 Fundamentals of Research in Geography",
+      "8.2 GIS Data and Map Making Using GIS"
+    ]
+  },
+  "history_12": {
+    "Unit 1: DEVELOPMENT OF CAPITALISM AND NATIONALISM": [
+      "1.1 Development of Capitalism",
+      "1.2 The Industrial Revolution",
+      "1.3 Nationalism",
+      "1.4 Unification of Italy",
+      "1.5 Unification of Germany",
+      "1.6 The American Civil War",
+      "1.7 The Eastern Question"
+    ],
+    "Unit 2: Africa and the Colonial Experience": [
+      "2.1 The Era of 'Legitimate Trade' and Colonial Empires",
+      "2.2 African Resistance against Colonial Expansion",
+      "2.3 Colonial Administration and the Colonial States"
+    ],
+    "Unit 3: Developments in Ethiopia, 19th C. to 1941": [
+      "3.1 Long Distance Trade and Peoples' Interaction",
+      "3.2 Power Rivalry and Consolidating Central Government",
+      "3.3 Territorial Expansion and Incorporation of Kingdoms",
+      "3.4 External Relations, Challenges and Threats",
+      "3.5 The Victory of Adwa",
+      "3.6 Religious Reforms",
+      "3.7 Power Struggle among Ruling Elites"
+    ],
+    "Unit 4: Society and Politics in the Age of World Wars": [
+      "4.1 World War I and Its Settlement",
+      "4.2 The Russian Revolution of 1917",
+      "4.3 Interwar Period: Capitalism, Fascism and Nazism",
+      "4.4 World War II"
+    ],
+    "Unit 5: Global and Regional Developments Since 1945": [
+      "5.1 Aftermath and Consequences of WW II",
+      "5.2 The United Nations Organization",
+      "5.3 Post-War Global Socio-Economic Recovery",
+      "5.4 The Cold War Realities",
+      "5.5 Situations in Asia during the Cold War",
+      "5.6 The Middle East",
+      "5.7 Dissolution of the Communist Bloc"
+    ],
+    "Unit 6: Ethiopia Internal Developments 1941 to 1991": [
+      "6.1 Restoration of Imperial Rule",
+      "6.2 Socio-economic Conditions and Social Organizations",
+      "6.3 Consolidation of Autocracy and Oppositions",
+      "6.4 The 1974 Revolution",
+      "6.5 Socio-economic Reforms of the Military Regime",
+      "6.6 Decline and Downfall of the Derg Regime"
+    ],
+    "Unit 7: Africa since the 1960s": [
+      "7.1 Road to Independence",
+      "7.2 Politics in Independent African States",
+      "7.3 Economy and Society in Independent Africa",
+      "7.4 The Cold War and Africa",
+      "7.5 Pan-Africanism (OAU to AU)"
+    ],
+    "Unit 8: Post 1991 Developments in Ethiopia": [
+      "8.1 Transitional Government of Ethiopia",
+      "8.2 Ethiopia after the 1995 Constitution",
+      "8.3 Socio-Economic Issues",
+      "8.4 Role of Ethiopia in Peace Keeping"
+    ],
+    "Unit 9: Indigenous Knowledge Systems and Heritages": [
+      "9.1 Indigenous Knowledge: Definition and Features",
+      "9.2 Indigenous knowledge and Development"
+    ]
+  },
+  "mathematics_12": {
+    "Unit 1: Sequence and Series": [
+      "1.1 Sequence",
+      "1.2 Arithmetic and Geometric Sequences",
+      "1.3 Sigma Notation and Partial Sums",
+      "1.4 Infinite Series",
+      "1.5 Applications in Daily life"
+    ],
+    "Unit 2: INTRODUCTION TO CALCULUS": [
+      "2.1 Introduction to Derivatives",
+      "2.2 Application of Derivative",
+      "2.3 Introduction to Integration"
+    ],
+    "Unit 3: STATISTICS": [
+      "3.1 Measures of Absolute Dispersions",
+      "3.2 Interpretation of Relative Dispersions",
+      "3.3 Use of Frequency Curves",
+      "3.4 Sampling Techniques"
+    ],
+    "Unit 4: INTRODUCTION TO LINEAR PROGRAMMING": [
+      "4.1 Graphical Solutions of Linear Inequalities",
+      "4.2 Maximum and Minimum Values",
+      "4.3 Applications"
+    ],
+    "Unit 5: MATHEMATICAL APPLICATIONS IN BUSINESS": [
+      "5.1 Basic Mathematical Concepts in Business",
+      "5.2 Time Value of Money",
+      "5.3 Saving, Investing and Borrowing Money",
+      "5.4 Taxation"
+    ]
+  },
+  "physics_12": {
+    "Unit 1: Application of physics in other fields": [
+      "1.1 Physics and other sciences",
+      "1.2 Physics and engineering",
+      "1.3 Medical physics",
+      "1.4 Physics and defense technology",
+      "1.5 Physics in communication"
+    ],
+    "Unit 2: Two-dimensional motion": [
+      "2.1 Projectile motion",
+      "2.2 Rotational Motion",
+      "2.3 Rotational Dynamics",
+      "2.4 Planetary motion and Kepler's laws",
+      "2.5 Newton's law of universal Gravitation"
+    ],
+    "Unit 3: Fluid Mechanics": [
+      "3.1 Fluid Statics",
+      "3.2 Pressure in fluids at rest",
+      "3.3 Archimedes' principle",
+      "3.4 Fluid flow",
+      "3.5 Safety and high pressure"
+    ],
+    "Unit 4: Electromagnetism": [
+      "4.1 Magnets and Magnetic field",
+      "4.2 Magnetic field lines",
+      "4.3 Current and Magnetism",
+      "4.4 Electromagnetic Induction",
+      "4.5 Faraday's Law",
+      "4.6 Transformers",
+      "4.7 Application and safety"
+    ],
+    "Unit 5: Basics of electronics": [
+      "5.1 Semiconductors",
+      "5.2 Diodes and their Functions",
+      "5.3 Rectification",
+      "5.4 Transistors and their application",
+      "5.5 Integrated Circuits",
+      "5.6 Logic gates and logic circuits",
+      "5.7 Application of electronics"
+    ]
+  }
+}
