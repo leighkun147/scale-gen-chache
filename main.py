@@ -1,6 +1,7 @@
 import json
 import os
 import orchestrator
+import telegram_bot
 
 def load_json(file_path):
     """Load JSON file. Returns None if file is empty or doesn't exist."""
@@ -38,32 +39,53 @@ def ensure_state_sections(state_data):
     return state_data
 
 def resolve_subject_string(state_data, list_of_files):
-    """Resolve the subject currently being processed."""
+    """Resolve the subject currently being processed.
+
+    Returns None when every subject in list_of_files is finished (pipeline done).
+    Prefer an in-progress subject over picking a new one.
+    """
+    finished = set(state_data.get('finished', []))
+
     current_subject = state_data.get('current_subject')
     if isinstance(current_subject, str) and current_subject:
-        return current_subject
+        if current_subject not in finished:
+            return current_subject
 
     # Check if started has a subject in progress (flat schema)
     started = state_data.get('started', {})
     if isinstance(started, dict) and started.get('subject_string'):
-        return started['subject_string']
+        in_progress = started['subject_string']
+        if in_progress not in finished:
+            return in_progress
 
     # Fall back to first unfinished subject in list_of_files
-    finished = set(state_data.get('finished', []))
     for subject_string in list_of_files:
         if subject_string not in finished:
             return subject_string
 
-    return list_of_files[0] if list_of_files else None
+    # All subjects finished — do NOT restart list_of_files[0]
+    return None
 
 def initialize_subject_start(state_file, subject_string, subject_name):
     """Set the subject identity in state.json → started (flat schema).
-    Only sets subject_string and subject_name. The orchestrator fills the rest."""
+
+    If the same subject is already in progress, preserve completed_block_ids
+    so mid-subject resume does not reprocess finished blocks.
+    """
     state_data = ensure_state_sections(load_state(state_file))
+    previous = state_data.get('started') if isinstance(state_data.get('started'), dict) else {}
+
+    completed = []
+    if previous.get('subject_string') == subject_string:
+        completed = previous.get('completed_block_ids') or []
+        if not isinstance(completed, list):
+            completed = []
+
     state_data['current_subject'] = subject_string
     state_data['started'] = {
         'subject_string': subject_string,
         'subject_name': subject_name,
+        'completed_block_ids': list(completed),
     }
     save_state(state_file, state_data)
 
@@ -188,6 +210,12 @@ def main():
     """Main function — continuously processes subjects until all are finished."""
     state_file = 'state.json'
 
+    # Start Telegram command listener (/stats, /status, /blocks, …)
+    if telegram_bot.start_listener():
+        print("Telegram bot listener started (@scalegen300k_bot).")
+    else:
+        print("Telegram bot disabled — set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env")
+
     while True:
         try:
             variables = initialize_variables()
@@ -197,9 +225,11 @@ def main():
             print(f"PIPELINE COMPLETE")
             print(f"All subjects in list_of_files.json have been processed.")
             print(f"{'='*60}\n")
+            telegram_bot.notify_pipeline_complete()
             break
         except Exception as e:
             print(f"Error initializing variables: {e}")
+            telegram_bot.notify_error("initialize_variables", str(e))
             raise
 
         subject_string = variables['subject_string']
@@ -209,11 +239,16 @@ def main():
         # Set subject identity in state.json (main.py's responsibility)
         initialize_subject_start(state_file, subject_string, subject_name)
 
+        total_blocks = sum(len(g) for g in groups_of_blocks)
+        total_groups = len(groups_of_blocks)
+
         print(f"\n{'='*60}")
         print(f"STARTING SUBJECT: {subject_string} ({subject_name})")
-        print(f"Blocks: {sum(len(g) for g in groups_of_blocks)}")
-        print(f"Groups: {len(groups_of_blocks)}")
+        print(f"Blocks: {total_blocks}")
+        print(f"Groups: {total_groups}")
         print(f"{'='*60}\n")
+
+        telegram_bot.notify_pipeline_started(subject_string, total_blocks, total_groups)
 
         # Iterate through the groups and hand off to orchestrator
         for group_index, group in enumerate(groups_of_blocks):
@@ -221,6 +256,7 @@ def main():
 
         # Mark subject as finished after orchestrator completes all groups
         mark_subject_finished(state_file, subject_string)
+        telegram_bot.notify_subject_finished(subject_string)
         print(f"\nSubject '{subject_string}' finished and state updated. Moving to next...\n")
 
 if __name__ == '__main__':

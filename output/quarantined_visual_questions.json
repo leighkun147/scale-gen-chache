@@ -1,0 +1,26 @@
+[
+  {
+    "block_id": "0",
+    "source_chapter": "biology_09_Unit_1_Introduction_to_Biology",
+    "question_content": "What are the common tools used by biologists in the laboratory and field?",
+    "difficulty_level": 3,
+    "visual": true,
+    "visual_location": "question"
+  },
+  {
+    "block_id": "0",
+    "source_chapter": "biology_09_Unit_1_Introduction_to_Biology",
+    "question_content": "Explain the function of a microscope in biological studies.",
+    "difficulty_level": 7,
+    "visual": true,
+    "visual_location": "explanation"
+  },
+  {
+    "block_id": "0",
+    "source_chapter": "biology_09_1_1.5.1",
+    "question_content": "The question should ask about the parts of a light microscope. The stem should state: 'Which part of the light microscope is used to control the amount of light reaching the specimen?' The correct answer is 'Diaphragm.' Distractors should be 'Condenser,' 'Objective lens,' or 'Stage.' This tests the student's knowledge of microscope anatomy.",
+    "difficulty_level": 2,
+    "visual": true,
+    "visual_location": "question"
+  }
+]

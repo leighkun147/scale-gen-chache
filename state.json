@@ -4,11 +4,11 @@
     "subject_name": "Biology",
     "total_blocks": 409,
     "total_groups": 5,
-    "current_block_id_number": 46,
+    "current_block_id_number": 0,
     "current_group_index": 1,
     "current_group_block_count": 94,
-    "current_block_index_in_the_grouped": 47,
-    "current_worker_Agent": "FINAL POLISH"
+    "current_block_index_in_the_grouped": 1,
+    "current_worker_Agent": "BRAINSTORM"
   },
   "finished": [],
   "current_subject": "biology_09"

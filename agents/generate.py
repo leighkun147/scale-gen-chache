@@ -1,21 +1,40 @@
+"""
+agents/generate.py — Stage 2: GENERATE QUESTIONS
+"""
 import copy
+import logging
+from llm_client import call_llm
 
-action_instruction_generate = {
-    "GENERATE QUESTIONS": {
-        "input": "{BRAINSTORM}"
-    }
-}
+logger = logging.getLogger("pipeline")
 
-def run_generate(base_prompt, previous_output):
+
+def run_generate(base_prompt, blueprint, session_id=None):
     """
-    Accepts the base 3-element prompt and previous_output.
-    Appends the GENERATE QUESTIONS instruction dictionary and returns the output.
+    Stage 2 — GENERATE QUESTIONS
+
+    Sends one non-visual blueprint to DeepSeek to produce a full MCQ.
+
+    Returns : dict with:
+      - question              (str)
+      - options               (list[str], len=4)
+      - correct_answer_index  (int, 0–3)   ← captured & protected by orchestrator
     """
     prompt = copy.deepcopy(base_prompt)
-    instruction = copy.deepcopy(action_instruction_generate)
-    instruction["GENERATE QUESTIONS"]["input"] = previous_output
-    prompt.append(instruction)
-    
-    # TODO: Send `prompt` to the Generate LLM API
-    output = f"{{placeholder output from GENERATE QUESTIONS}}"
-    return output
+    prompt.append({
+        "GENERATE QUESTIONS": {
+            "blueprint": blueprint
+        }
+    })
+
+    logger.info(f"[GENERATE] Calling LLM for blueprint block_id={blueprint.get('block_id')}")
+    result = call_llm(prompt, agent_name="GENERATE QUESTIONS", session_id=session_id)
+
+    if isinstance(result, dict):
+        logger.info(f"[GENERATE] MCQ received. correct_answer_index={result.get('correct_answer_index')}")
+        return result
+    elif isinstance(result, list) and len(result) > 0 and isinstance(result[0], dict):
+        logger.info(f"[GENERATE] MCQ received from list. correct_answer_index={result[0].get('correct_answer_index')}")
+        return result[0]
+
+    logger.warning(f"[GENERATE] Expected dict, got {type(result).__name__}. Returning {{}}.")
+    return {}
