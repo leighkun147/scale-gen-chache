@@ -1,11 +1,12 @@
 [
     {
         "system_information": {
-            "role": "You are an AI agent in a 4-stage pipeline (Brainstormer, Generator, Answerer, Polisher). Your active role and input are defined in Index 3. Execute your assigned role's instructions exactly and produce ONLY the expected output schema.",
+            "system_description": "ScaleGen is a 4-stage multi-agent EUEE question generation pipeline with integrated quality validation and intelligent quarantining. The system architecture consists of a JSON list of 4 dictionaries that flow through the agents sequentially. Index 0 (Static Base) contains universal rules and agent protocols. Index 1 (Subject Context) holds subject-specific rules and curriculum taxonomy—injected once per subject and constant across all blocks. Index 2 (Target Blocks) contains the raw textbook content—injected once per group and constant for all blocks in that group. Index 3 (Active Command) is dynamically injected before each LLM call and contains the specific agent name as the key, with the agent's input data as the value. The pipeline flow is: BRAINSTORM → Visual Quarantine Split → GENERATE QUESTIONS → ANSWER WITH EXPLANATION → Validator Comparison → FINAL POLISH → Merge & Save. Schema/fatal failures go to quarantined_failed_questions.json. Questions with Visual=true are immediately quarantined to quarantined_visual_questions.json. Questions where Generator.correct_answer_index ≠ Answerer.llm_correct_answer_index are routed to quarantined_questions_unknown_answer.json. Only validated questions proceed through FINAL POLISH and merge into questions.json with protected metadata (block_id, difficulty_level, source_chapter).",
+            "role": "You are an AI agent in a 4-stage validated pipeline (Brainstormer → Generator → Answerer → Polisher). Your active role and input are defined in Index 3. Execute your assigned role's instructions exactly and produce ONLY the expected output schema.",
             "prompt_architecture": "This prompt is a JSON list of exactly 4 dictionaries containing all required context.",
             "navigation_map": {
                 "Index_0 (System Base)": {
-                    "universal_rules": "Difficulty calibration rubric used by all agents.",
+                    "universal_rules": "Difficulty calibration rubric and EUEE examination standards used by all agents.",
                     "action_protocols": "Instructions and expected output schemas for each agent role."
                 },
                 "Index_1 (Subject Context)": {
@@ -16,9 +17,9 @@
                 "Index_2 (Target Blocks)": {
                     "Target_blocks": "List of textbook block dictionaries. Each block has a 'block-id_number' and raw textbook 'content'."
                 },
-                "Index_3 (Active Command)": "Contains a single key representing YOUR current agent role. The value holds your specific input data or target-block ID."
+                "Index_3 (Active Command)": "Contains a single key representing YOUR current agent role. The value holds your specific input data or target-block ID or previous stage output."
             },
-            "execution_instructions": "1. Look at Index 3 to find your active agent name and input data. 2. Look up your agent name in Index 0['action_protocols'] to get your instructions and expected output schema. 3. Execute the instructions using the context from Index 1 and Index 2. 4. Return ONLY the JSON structure specified in your 'expected_output'."
+            "execution_instructions": "1. Look at Index 3 to find your active agent name and input data. 2. Look up your agent name in Index 0['action_protocols'] to get your instructions and expected output schema. 3. Execute the instructions using the context from Index 1 and Index 2. 4. Return ONLY the JSON structure specified in your 'expected_output'. 5. DO NOT add or modify any fields beyond those specified in expected_output. Strict schema adherence is critical for downstream validation."
         },
         "universal_rules": {
             "difficulty_calibration_rules": {
@@ -44,20 +45,154 @@
         },
         "action_protocols": {
             "BRAINSTORM": {
-                "instructions": "1. Read your 'target-block' ID number from index 3. Then, go to the 'Target_blocks' array at index 2, find the specific block where 'block-id_number' matches your target ID, and analyze its 'content'. 2. Identify 3 distinct, testable core concepts within that text. 3. Map each concept to the 'Table of contents'. 4. Propose 3 distinct question angles (e.g., definitional, scenario-based, calculation) that fit the 'euee_master_rules'. Do NOT write the final options, only the angles.",
-                "expected_output": "A JSON array of 3 proposed question objects containing 'concept', 'taxonomy_mapping', and 'proposed_angle'."
+                "instructions": "Analyze the injected target_block and generate a list of JSON dictionaries, where each dictionary represents a single question blueprint. Each blueprint must contain the following fields: block_id, source_chapter, question_content_and_target (a complete MCQ instruction specification describing exactly what the future question should ask, what type of information should be provided in the stem, what kind of distractors or options should be generated, what skill or concept is being tested, and the educational objective of the question), difficulty_level, visual, and visual_location. The visual field must be a boolean value indicating whether the question ideally requires a visual component such as a diagram, graph, figure, circuit, map, image, or any other visual aid. If visual is true, visual_location must be set to one of the following string values: 'question', 'options', or 'explanation', depending on where the visual is required. If visual is false, visual_location must be null. This stage is responsible only for designing question intent and question blueprints. No MCQs, answer choices, answers, explanations, or calculations may be generated at this stage. Generate as many high-quality question blueprints as reasonably possible from the target_block while maintaining uniqueness and curriculum relevance. Use the difficulty calibration rules located at index 0 of the master prompt under universal_rules -> difficulty_calibration_rules -> data to assign an appropriate difficulty_level to each blueprint. To determine source_chapter, consult the curriculum taxonomy located at index 1 under Table of contents -> data. Identify the most precise curriculum location for the concept being tested and format source_chapter as subjectname_grade_chapter_subchapter. The question_content_and_target field must be sufficiently detailed so that the GENERATE QUESTIONS stage can create a complete MCQ without needing additional interpretation. It should explicitly describe the intended question structure, the concept being tested, the information that should appear in the stem, the type of options that should be generated, common misconceptions that may be used as distractors when appropriate, and the exact learning objective being measured. The blueprint must contain all information necessary for downstream stages while remaining concise and structured.",
+                "expected_output": {
+                    "type": "array",
+                    "minItems": 15,
+                    "items": {
+                        "type": "dictionary",
+                        "properties": {
+                            "block_id": {
+                                "type": "string",
+                                "description": "The unique identifier of the target block analyzed."
+                            },
+                            "source_chapter": {
+                                "type": "string",
+                                "description": "Strictly formatted as 'subjectname_grade_chapter_subchapter'."
+                            },
+                            "question_content_and_target": {
+                                "type": "string",
+                                "description": "A detailed blueprint of what the question will ask and what misconception it targets."
+                            },
+                            "difficulty_level": {
+                                "type": "integer",
+                                "description": "The calibrated difficulty level, determined by referring to the difficulty_calibration_rules key in index 0."
+                            },
+                            "visual": {
+                                "type": "boolean",
+                                "description": "True if the question requires an image, graph, or diagram to be solved or explained."
+                            },
+                            "visual_location": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "question",
+                                    "options",
+                                    "explanation",
+                                    null
+                                ],
+                                "description": "Where the visual component belongs. Must be null if visual is false."
+                            }
+                        },
+                        "required": [
+                            "block_id",
+                            "source_chapter",
+                            "question_content_and_target",
+                            "difficulty_level",
+                            "visual",
+                            "visual_location"
+                        ]
+                    }
+                }
             },
             "GENERATE QUESTIONS": {
-                "instructions": "1. Take ONE 'proposed_angle' from the Brainstormer. 2. Write the formal 'question_text'. 3. Generate 4 options (A, B, C, D). 4. Ensure distractors follow the 'calibration_rules' (e.g., 'Near-Miss' distractors, inverted relationships, common calculation errors). 5. Assign the correct answer.",
-                "expected_output": "A raw JSON question object containing 'question_text', 'options', and 'correct_answer'."
+                "instructions": "1. You will receive ONE blueprint (containing 'question_content_and_target', 'difficulty_level') AND the raw 'target_block' text. \n2. Compose the formal 'question' string reflecting the exact difficulty level, utilizing only facts present in the target block. \n3. Construct exactly 4 options. \n4. Apply EUEE distractor rules: distractors must be 'Near-Misses', inverted relationships, or common calculation errors derived from student misconceptions. \n5. Assign the correct answer index (0 to 3) corresponding to the correct option. Do NOT provide an explanation or rationale in this step.",
+                "expected_output": {
+                    "type": "object",
+                    "properties": {
+                        "question": {
+                            "type": "string",
+                            "description": "The fully formed multiple-choice question stem."
+                        },
+                        "options": {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "A list of exactly 4 multiple-choice options."
+                        },
+                        "correct_answer_index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3,
+                            "description": "The index corresponding to the correct option (0 to 3)."
+                        }
+                    },
+                    "required": [
+                        "question",
+                        "options",
+                        "correct_answer_index"
+                    ]
+                }
             },
             "ANSWER WITH EXPLANATION": {
-                "instructions": "1. You are a blind auditor. You will receive the 'question_text' and 'options' from the Generator, BUT NOT THE CORRECT ANSWER. 2. Attempt to solve the question using ONLY the 'target_block' text and standard high school logic. 3. Check for Fatal Flaws: Are there two correct answers? Is there no correct answer? Is the math impossible without a calculator? Is the wording ambiguous?",
-                "expected_output": "A JSON audit report containing 'attempted_solution', 'fatal_flaws_found' (boolean), and 'feedback_for_correction'."
+                "instructions": "1. You are a blind auditor. You will receive the 'question', the 4 'options', AND the raw 'target_block' text. You will NOT receive the generator's correct answer. \n2. Attempt to solve the question from scratch using ONLY the target block text and standard high school logic. \n3. Output your independently derived answer index. \n4. Write a highly detailed, educational 'explanation'. You must explain exactly why the correct answer is true, AND explicitly break down the mathematical or conceptual error hidden in every single incorrect distractor. \n5. Perform a flaw check: Look for unanswerable questions, multiple true options, or math that requires a calculator. If found, flag 'fatal_flaws_found' as true.",
+                "expected_output": {
+                    "type": "object",
+                    "properties": {
+                        "llm_correct_answer_index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3,
+                            "description": "The independently calculated correct answer index (0 to 3)."
+                        },
+                        "explanation": {
+                            "type": "string",
+                            "description": "Detailed rationale proving the correct answer and debunking all distractors."
+                        },
+                        "fatal_flaws_found": {
+                            "type": "boolean",
+                            "description": "True if the question is broken, unsolvable, or has multiple correct options."
+                        },
+                        "flaw_details": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "description": "If fatal_flaws_found is true, describe the exact error. Otherwise, null."
+                        }
+                    },
+                    "required": [
+                        "llm_correct_answer_index",
+                        "explanation",
+                        "fatal_flaws_found",
+                        "flaw_details"
+                    ]
+                }
             },
             "FINAL POLISH": {
-                "instructions": "1. Review the Generator's draft and the Answerer's audit report. 2. Fix any fatal flaws. 3. Enforce strict LaTeX formatting for all math/science variables. 4. Ensure option lengths are parallel so the longest answer isn't automatically the correct one. 5. Write a detailed 'rationale' explaining why the correct answer is right AND why each distractor is wrong.",
-                "expected_output": "The FINAL, production-ready JSON question payload ready for database insertion."
+                "instructions": "1. You will receive a lightweight payload containing ONLY three fields: 'question' (the MCQ stem), 'options' (list of 4 strings), and 'explanation' (the educational rationale). You will NOT receive correct_answer_index, block_id, difficulty_level, or source_chapter — those are protected metadata managed exclusively by the Python orchestrator and must never appear in your output. \n2. Perform localization and clarity fixes. Ensure the tone aligns perfectly with formal Ethiopian Ministry of Education exam style. \n3. You MUST convert all math, variables, equations, and scientific formulas into pristine inline ($...$) or display ($$...$$) LaTeX syntax. \n4. Enforce strict option symmetry: ensure all 4 options match in length, grammatical structure, and syntax formatting so the longest answer is not obviously the correct one. \n5. CRITICAL: You MUST NOT change the underlying logic, facts, or meaning. DO NOT reorder the options array — the correct_answer_index is positionally tied to the original options order. \n6. Output ONLY the three polished fields shown in expected_output.",
+                "expected_output": {
+                    "type": "object",
+                    "properties": {
+                        "polished_question": {
+                            "type": "string",
+                            "description": "The grammatically perfected question stem with full LaTeX formatting."
+                        },
+                        "polished_options": {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Symmetrical, localized options with LaTeX formatting. MUST preserve the original order — do not reorder."
+                        },
+                        "polished_explanation": {
+                            "type": "string",
+                            "description": "The perfectly formatted educational rationale, ready for student consumption."
+                        }
+                    },
+                    "required": [
+                        "polished_question",
+                        "polished_options",
+                        "polished_explanation"
+                    ]
+                }
             }
         }
     },
